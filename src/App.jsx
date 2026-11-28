@@ -121,7 +121,7 @@ const conferencePubs = [
     authors: 'Chidaksh Ravuru, Shashank Srivastava',
     link: 'https://arxiv.org/abs/2608.09209',
     poster: '/UNMASK_COLM2026_poster.pdf',
-    classes: { bg: 'bg-orange-50', text: 'text-orange-600', badge: 'bg-orange-100 text-orange-700', border: 'hover:border-orange-200' }
+    classes: { bg: 'bg-blue-50', text: 'text-blue-600', badge: 'bg-blue-100 text-blue-700', border: 'hover:border-blue-200' }
   },
   {
     year: '2025',
@@ -613,30 +613,8 @@ const App = () => {
         <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 font-mono">Earlier Work</h3>
         <div className="grid md:grid-cols-2 gap-8">
           <ProjectCard
-            title="CreativeIQ: An LLM Judge That Audits Itself"
-            date="2026"
-            org="Evaluation Methodology"
-            description={[
-              "Scores marketing creative variants with an LLM judge against four synthetic personas, and checks the judge before its scores count: Krippendorff's alpha across repeated runs, a Spearman position-bias test, and persona-collapse detection.",
-              "A minimum-detectable-effect rule reports a gap inside the noise floor as a close call, backed by paired bootstrap CIs, Cohen's d, a React dashboard and 57 tests."
-            ]}
-            links={[
-              {icon: "code", label: "Code", url: "https://github.com/chidaksh/gallium"},
-              {icon: "play", label: "Dashboard", url: "https://chidaksh.github.io/gallium/ui_kits/dashboard/"}
-            ]}
-          />
-          <ProjectCard
-            title="OncoAgentMTB"
-            date="2025"
-            org="MedGemma Challenge"
-            description={[
-              "Designed a 3-stage multi-agent pipeline using Google's HAI-DEF ecosystem (MedGemma 1.5, 27B, TxGemma) for molecular tumor board automation.",
-              "Achieved 79% somatic variant classification accuracy and F1 of 0.73 on PubMedQA, reducing clinical prep from ~3 hours to <30 minutes per patient."
-            ]}
-          />
-          <ProjectCard
             title="Soccer Commentary Generation"
-            date="2024"
+            date="2025"
             org="Multimodal Research"
             description={[
               "Built a browser automation pipeline using Playwright and BeautifulSoup to collect video data from YouTube, handling dynamic rendering, rate limiting, and structured metadata extraction.",
@@ -649,7 +627,7 @@ const App = () => {
           />
           <ProjectCard
             title="Intelligent Planner, a Dynamic LLM Query Router"
-            date="2024"
+            date="2025"
             org="Full-Stack AI System"
             description={[
               "Benchmarked four models across eight task domains drawn from MMLU, GSM8K, SQuAD and PIQA and found none led everywhere, so a fine-tuned classifier sends each query to the model measured best on its domain.",
@@ -673,6 +651,15 @@ const App = () => {
             ]}
           />
           <ProjectCard
+            title="OncoAgentMTB"
+            date="2025"
+            org="MedGemma Challenge"
+            description={[
+              "Designed a 3-stage multi-agent pipeline using Google's HAI-DEF ecosystem (MedGemma 1.5, 27B, TxGemma) for molecular tumor board automation.",
+              "Achieved 79% somatic variant classification accuracy and F1 of 0.73 on PubMedQA, reducing clinical prep from ~3 hours to <30 minutes per patient."
+            ]}
+          />
+          <ProjectCard
             title="Comparative Analysis of LLM Agents for API Tool Use"
             date="2024"
             org="Inter IIT Techfest"
@@ -683,6 +670,19 @@ const App = () => {
             links={[
               {icon: "code", label: "Code", url: "https://github.com/chidaksh/InterIIT/tree/master/InterIIT24"},
               {icon: "external", label: "Report", url: "https://github.com/chidaksh/InterIIT/blob/master/InterIIT24/Final_Report.pdf"}
+            ]}
+          />
+          <ProjectCard
+            title="CreativeIQ: An LLM Judge That Audits Itself"
+            date="2026"
+            org="Evaluation Methodology"
+            description={[
+              "Scores marketing creative variants with an LLM judge against four synthetic personas, and checks the judge before its scores count: Krippendorff's alpha across repeated runs, a Spearman position-bias test, and persona-collapse detection.",
+              "A minimum-detectable-effect rule reports a gap inside the noise floor as a close call, backed by paired bootstrap CIs, Cohen's d, a React dashboard and 57 tests."
+            ]}
+            links={[
+              {icon: "code", label: "Code", url: "https://github.com/chidaksh/gallium"},
+              {icon: "play", label: "Dashboard", url: "https://chidaksh.github.io/gallium/ui_kits/dashboard/"}
             ]}
           />
         </div>
