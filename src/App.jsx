@@ -681,7 +681,7 @@ const App = () => {
 
         <div className="mx-auto mt-8 max-w-4xl space-y-4 px-5 leading-relaxed text-slate-700 [&>*]:max-w-3xl">
           <p>
-            I work on <B>AI safety and evaluation</B>. I test whether the signals that certify a model, from benchmark scores and judge ratings to interpretability metrics, measure what they claim. I am an AI Research Engineer at <B>Excipy</B>, and I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
+            I work on <B>AI safety, interpretability and evaluation</B>. I test whether the signals that certify a model, from benchmark scores and judge ratings to interpretability metrics, measure what they claim. I am an AI Research Engineer at <B>Excipy</B>, and I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
           </p>
           <p>
             I did my M.S. in Computer Science at <A href={URL.unc}>UNC Chapel Hill</A> with <A href={URL.advisor}>Prof. Shashank Srivastava</A>, where my thesis, <A href={URL.unmask}>UNMASK</A>, appeared at COLM 2026.
@@ -690,9 +690,10 @@ const App = () => {
             <p className="font-medium text-slate-900">Right now I work on:</p>
             <ul className="mt-2 space-y-1.5">
               {[
-                <>Checking whether evaluations measure what they claim: <A href={URL.wlb}>benchmarks</A>, LLM judges, and <A href={URL.deceptionPdf}>honesty interventions</A> and what they cost.</>,
-                <>Testing what models and interpretability metrics actually rely on, with <A href={URL.unmask}>counterfactual interventions</A> and <A href={URL.soar}>planted ground truth</A>.</>,
-                <>RL environments and post-training: what fine-tuning, on-policy distillation and GRPO each add.</>
+                <><B>AI safety and interpretability:</B> <A href={URL.deceptionPdf}>activation steering</A>, activation patching and <A href={URL.soar}>sparse autoencoders</A>, to understand and change what a model represents.</>,
+                <><B>Causal methods with known ground truth:</B> <A href={URL.unmask}>counterfactual interventions</A> and <A href={URL.soar}>planted structure</A> that test what a model, a metric or a benchmark actually relies on.</>,
+                <><B>Evaluations that measure what they claim:</B> <A href={URL.wlb}>benchmarks</A>, LLM judges, and <A href={URL.deceptionPdf}>honesty interventions</A> and what they cost.</>,
+                <><B>RL environments and post-training:</B> what fine-tuning, on-policy distillation and GRPO each add.</>
               ].map((item, i) => (
                 <li key={i} className="flex gap-3">
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"></span>
