@@ -181,7 +181,8 @@ const newsItems = [
   {
     date: 'Nov 2026',
     text: 'Our team won 1st place in the Evals track at the Vals AI hackathon with WeightLiftingBench, which tests whether LLMs can write neural network weights directly. I built the track where a model writes every weight of a CIFAR-10 network.',
-    link: { label: 'Read the blog post', url: 'https://uditrana.github.io/blog/weightliftingbench/' }
+    link: { label: 'Read the blog post', url: 'https://uditrana.github.io/blog/weightliftingbench/' },
+    extraLink: { label: 'See the X thread', url: 'https://x.com/chidaksh_r/status/2124037987407171785' }
   },
   {
     date: 'Nov 2026',
@@ -401,6 +402,14 @@ const App = () => {
                     </a>
                   </>
                 )}
+                {item.extraLink && (
+                  <>
+                    {' '}
+                    <a href={item.extraLink.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-600 font-bold hover:gap-2 transition-all whitespace-nowrap">
+                      {item.extraLink.label} <ChevronRight size={14} />
+                    </a>
+                  </>
+                )}
               </p>
             </div>
           ))}
@@ -562,8 +571,8 @@ const App = () => {
             ]}
             links={[
               {icon: "code", label: "GitHub", url: "https://github.com/tyranasaurus/WeightLiftingBench"},
-              {icon: "external", label: "Blog post", url: "https://uditrana.github.io/blog/weightliftingbench/"}
-              // X thread: add {icon: "x", label: "X thread", url: "..."} once the link is known.
+              {icon: "external", label: "Blog post", url: "https://uditrana.github.io/blog/weightliftingbench/"},
+              {icon: "x", label: "X thread", url: "https://x.com/chidaksh_r/status/2124037987407171785"}
             ]}
           />
           <ProjectCard
