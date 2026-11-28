@@ -100,15 +100,6 @@ const SubHeading = ({ children, className = '' }) => (
 
 // ---------------------------------------------------------------- data
 
-const NEWS_TAGS = {
-  award: { label: 'award', dot: 'bg-amber-400' },
-  paper: { label: 'paper', dot: 'bg-blue-500' },
-  release: { label: 'release', dot: 'bg-emerald-500' },
-  talk: { label: 'talk', dot: 'bg-violet-500' },
-  role: { label: 'role', dot: 'bg-slate-500' },
-  milestone: { label: 'milestone', dot: 'bg-slate-400' }
-};
-
 const B = ({ children }) => <strong className="font-semibold text-slate-900">{children}</strong>;
 
 // Newest first. The first NEWS_VISIBLE items show by default.
@@ -116,62 +107,62 @@ const NEWS_VISIBLE = 6;
 const newsItems = [
   {
     date: 'Nov 2026',
-    tag: 'award',
+    emoji: '🏆',
     body: <>Our team won <B>1st place</B> in the Evals track at the <A href={URL.vals}>Vals AI hackathon</A> with <A href={URL.wlb}>WeightLiftingBench</A>, which tests whether LLMs can write neural network weights directly. I built the track where a model writes every weight of a CIFAR-10 network (<A href={URL.wlbBlog}>blog</A>, <A href={URL.wlbThread}>thread</A>).</>
   },
   {
     date: 'Nov 2026',
-    tag: 'release',
+    emoji: '🤖',
     body: <>Built a <A href={URL.robot}>robot-arm task</A> that Claude Code with Opus 5.5 failed in all three runs, while an oracle limited to the agent's own observations passed 20 of 20.</>
   },
   {
     date: 'Oct 2026',
-    tag: 'milestone',
+    emoji: '🧠',
     body: <>Finished the <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship. Our pod found that only about 1% of the proposed hierarchy edges in a released Gemma-2-2B Matryoshka SAE survive every check (<A href={URL.soar}>project</A>).</>
   },
   {
     date: 'Oct 2026',
-    tag: 'release',
+    emoji: '🧪',
     body: <>Released a study on <A href={URL.deceptionPdf}>reducing deception in Qwen3.5-9B</A>. A searched developer prompt cut the MASK lie rate by 35.2 points, at costs the capability benchmarks missed.</>
   },
   {
     date: 'Oct 2026',
-    tag: 'talk',
+    emoji: '🎤',
     body: <>Presented <A href={URL.unmask}>UNMASK</A> as a poster at <B>COLM 2026</B> in San Francisco (<A href={URL.poster}>poster</A>).</>
   },
   {
     date: 'Sep 2026',
-    tag: 'paper',
+    emoji: '📄',
     body: <>Posted the retitled <A href={URL.bc}>Behavioral Coherence</A> preprint, a method for evaluating LLMs in sensitive domains.</>
   },
   {
     date: 'Aug 2026',
-    tag: 'paper',
+    emoji: '📝',
     body: <>The <A href={URL.unmask}>UNMASK camera-ready</A> is on arXiv.</>
   },
   {
     date: 'Jul 2026',
-    tag: 'paper',
+    emoji: '🎉',
     body: <>UNMASK was accepted at <B>COLM 2026</B>.</>
   },
   {
     date: 'Jun 2026',
-    tag: 'role',
+    emoji: '💼',
     body: <>Joined <B>Excipy</B> as an AI Research Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.</>
   },
   {
     date: 'Jun 2026',
-    tag: 'award',
+    emoji: '🌟',
     body: <>Selected as an <A href={URL.eleuther}>EleutherAI</A> SOAR Fellow, working on hierarchy diagnostics for sparse autoencoders.</>
   },
   {
     date: 'May 2026',
-    tag: 'milestone',
+    emoji: '🎓',
     body: <>Finished my MS in Computer Science at UNC Chapel Hill, advised by <A href={URL.advisor}>Prof. Shashank Srivastava</A>.</>
   },
   {
     date: 'May 2026',
-    tag: 'milestone',
+    emoji: '📚',
     body: <>Completed the BlueDot Impact AI Safety Technical and Frontier AI Governance courses.</>
   }
 ];
@@ -660,10 +651,10 @@ const App = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
               Open to research & industry roles
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               {socials.map(s => (
-                <a key={s.label} href={s.href} {...newTab(s.href)} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-blue-700">
-                  <s.Icon size={16} /> {s.label}
+                <a key={s.label} href={s.href} {...newTab(s.href)} aria-label={s.label} title={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                  <s.Icon size={18} />
                 </a>
               ))}
             </div>
@@ -719,15 +710,15 @@ const App = () => {
             )
           }
         >
-          <ul id="news-list" className="space-y-3.5">
+          <ul id="news-list" className="divide-y divide-slate-100">
             {visibleNews.map((item, i) => (
-              <li key={i} className="grid items-start gap-1 sm:grid-cols-[150px_1fr] sm:gap-6">
-                <span className="flex items-center gap-2 pt-1 font-mono text-xs text-slate-500">
-                  <span className="w-16 shrink-0">{item.date}</span>
-                  <span className={`h-1.5 w-1.5 rounded-full ${NEWS_TAGS[item.tag].dot}`} aria-hidden="true"></span>
-                  <span className="text-slate-500">{NEWS_TAGS[item.tag].label}</span>
-                </span>
-                <p className="text-[15px] leading-relaxed text-slate-700">{item.body}</p>
+              <li key={i} className="grid grid-cols-[2rem_1fr] items-start gap-x-3 py-3 sm:grid-cols-[6.5rem_2rem_1fr]">
+                <span className="hidden pt-0.5 font-mono text-sm font-semibold text-slate-800 sm:block">{item.date}</span>
+                <span className="text-xl leading-7" aria-hidden="true">{item.emoji}</span>
+                <div>
+                  <span className="mb-0.5 block font-mono text-sm font-semibold text-slate-800 sm:hidden">{item.date}</span>
+                  <p className="text-[15px] leading-7 text-slate-700">{item.body}</p>
+                </div>
               </li>
             ))}
           </ul>
