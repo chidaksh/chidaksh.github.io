@@ -252,13 +252,13 @@ const projects = [
   {
     title: 'A Robot Task That Claude Code Fails, Checked for Fairness',
     meta: 'Nov 2026 · Agent evaluation',
-    body: "A Harbor task where a seven-joint MuJoCo arm gets one try to catch a rolling part from a palm camera. Claude Code with Opus 5.5 failed all three runs (one cut off by a network error after the part was already lost), while an oracle limited to the agent's own observations passed 20 of 20 sensing-error draws. Began as a work test.",
+    body: "A Harbor task where a seven-joint MuJoCo arm gets one try to catch a rolling part from a palm camera. Claude Code with Opus 5.5 failed all three runs (one cut off by a network error after the part was already lost), while an oracle limited to the agent's own observations passed 20 of 20 sensing-error draws.",
     links: [{ label: 'Code & run report', url: URL.robot }]
   },
   {
     title: 'Reducing Deception in Qwen3.5-9B',
     meta: 'Oct 2026 · Honesty evaluation',
-    body: "A GEPA-searched developer prompt cut the MASK lie rate on held-out archetypes by 35.2 points with no weight updates, over three times the gain of MASK's own honesty prompt. It also followed fewer legitimate operator instructions and lost 4.4 points on IFEval. Activation steering never beat noise, and LoRRA's one working setting cost 19.6 points on GSM8K. Began as a work test.",
+    body: "A GEPA-searched developer prompt cut the MASK lie rate on held-out archetypes by 35.2 points with no weight updates, over three times the gain of MASK's own honesty prompt. It also followed fewer legitimate operator instructions and lost 4.4 points on IFEval. Activation steering never beat noise, and LoRRA's one working setting cost 19.6 points on GSM8K.",
     links: [{ label: 'Code', url: URL.deception }, { label: 'Writeup', url: URL.deceptionPdf }]
   },
   {
@@ -286,11 +286,6 @@ const earlierWork = [
     year: '2024',
     line: "An agent that converts natural-language questions into PQL for Kumo's relational foundation model, with automatic graph denormalization and strategy reports.",
     links: [{ label: 'Code', url: 'https://github.com/chidaksh/NL2PQL' }]
-  },
-  {
-    title: 'OncoAgentMTB',
-    year: '2025',
-    line: "A three-stage multi-agent pipeline on Google's HAI-DEF models (MedGemma, TxGemma) for molecular tumor board preparation."
   },
   {
     title: 'Comparing LLM Agents for API Tool Use',
@@ -680,7 +675,7 @@ const App = () => {
 
         <div className="mx-auto mt-8 max-w-4xl space-y-4 px-5 leading-relaxed text-slate-700 [&>*]:max-w-3xl">
           <p>
-            I work on <B>AI safety, interpretability and evaluation</B>. I test whether the signals that certify a model, from benchmark scores and judge ratings to interpretability metrics, measure what they claim. I am an AI Research Engineer at <B>Excipy</B>, and I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
+            I work on <B>AI safety, interpretability and evaluation</B>. I test whether the signals that certify a model, from benchmark scores and judge ratings to interpretability metrics, measure what they claim. I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
           </p>
           <p>
             I did my M.S. in Computer Science at <A href={URL.unc}>UNC Chapel Hill</A> with <A href={URL.advisor}>Prof. Shashank Srivastava</A>, where my thesis, <A href={URL.unmask}>UNMASK</A>, appeared at COLM 2026.
