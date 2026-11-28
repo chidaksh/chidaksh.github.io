@@ -7,7 +7,13 @@ import {
   Menu,
   X,
   ChevronDown,
-  ChevronRight
+  ChevronRight,
+  Code2,
+  FileText,
+  Presentation,
+  BookOpen,
+  LayoutDashboard,
+  ExternalLink
 } from 'lucide-react';
 
 // lucide's `X` is the close glyph (used by the mobile menu), and the library
@@ -57,16 +63,33 @@ const A = ({ href, children, strong = false }) => (
 );
 
 // Small bordered link button: [Paper] [Code] [Poster].
-const Pill = ({ href, children, context }) => (
-  <a
-    href={href}
-    {...newTab(href)}
-    {...(context ? { 'aria-label': `${children}: ${context}` } : {})}
-    className="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 sm:px-2 sm:py-0.5"
-  >
-    {children}
-  </a>
-);
+// Icon per link type, so [Code] [arXiv] [Poster] are recognizable at a glance.
+const PILL_ICONS = {
+  Code: Code2,
+  'Code & run report': Code2,
+  arXiv: FileText,
+  Report: FileText,
+  Writeup: FileText,
+  Poster: Presentation,
+  Blog: BookOpen,
+  Dashboard: LayoutDashboard
+};
+
+// Link button: [Paper] [Code] [Poster].
+const Pill = ({ href, children, context }) => {
+  const Icon = children === 'Thread' ? XLogo : PILL_ICONS[children] || ExternalLink;
+  return (
+    <a
+      href={href}
+      {...newTab(href)}
+      {...(context ? { 'aria-label': `${children}: ${context}` } : {})}
+      className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white sm:py-0.5"
+    >
+      <Icon size={12} aria-hidden="true" />
+      {children}
+    </a>
+  );
+};
 
 const Badge = ({ children, tone = 'blue' }) => {
   const tones = {
