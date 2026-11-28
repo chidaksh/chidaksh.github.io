@@ -693,7 +693,7 @@ const App = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-5">
+      <main className="mx-auto max-w-4xl px-5 pb-16">
         {/* News */}
         <Section
           id="news"
@@ -789,12 +789,6 @@ const App = () => {
         </Section>
       </main>
 
-      {/* Footer */}
-      <footer className="mt-10 border-t border-slate-200 bg-slate-50">
-        <p className="mx-auto max-w-4xl px-5 py-6 text-xs text-slate-600">
-          © 2026 Chidaksh Ravuru · Last updated Nov 2026
-        </p>
-      </footer>
     </div>
   );
 };
