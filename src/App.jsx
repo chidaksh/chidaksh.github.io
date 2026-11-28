@@ -65,7 +65,7 @@ const ProjectCard = ({ title, date, org, description, links }) => (
             title={link.label}
             aria-label={`${title}, ${link.label}`}
           >
-            {link.icon === "code" ? <Code size={18} /> : link.icon === "play" ? <MonitorPlay size={18} /> : <ExternalLink size={18} />}
+            {link.icon === "code" ? <Code size={18} /> : link.icon === "play" ? <MonitorPlay size={18} /> : link.icon === "x" ? <XLogo size={18} /> : <ExternalLink size={18} />}
           </a>
         ))}
       </div>
@@ -124,8 +124,8 @@ const conferencePubs = [
     classes: { bg: 'bg-orange-50', text: 'text-orange-600', badge: 'bg-orange-100 text-orange-700', border: 'hover:border-orange-200' }
   },
   {
-    year: '2026',
-    venue: 'Under Review · CHI 2027',
+    year: '2025',
+    venue: 'Preprint',
     title: 'Behavioral Coherence: A Method for Sensitive-Domain LLM Evaluation',
     authors: 'Anika Sharma, Malavika Mampally, Chidaksh Ravuru, Kandyce Brennan, Neil Gaikwad',
     link: 'https://arxiv.org/pdf/2512.13142',
@@ -140,7 +140,7 @@ const conferencePubs = [
     classes: { bg: 'bg-indigo-50', text: 'text-indigo-600', badge: 'bg-indigo-100 text-indigo-700', border: 'hover:border-indigo-200' }
   },
   {
-    year: '2024',
+    year: '2023',
     venue: 'Preprint',
     title: 'RESTORE: Graph Embedding Assessment Through Reconstruction',
     authors: 'Hong Yung Yip, Chidaksh Ravuru, Neelabha Banerjee, Shashwat Jha, Amit Sheth, Aman Chadha, Amitava Das',
@@ -169,7 +169,7 @@ const workshopPubs = [
   {
     year: '2024',
     venue: 'ICML Workshop',
-    title: 'Foundational Model for Electron Micrograph Analysis — Instruction-Tuning Small-Scale Language-and-Vision Assistant for Enterprise',
+    title: 'Foundational Model for Electron Micrograph Analysis: Instruction-Tuning Small-Scale Language-and-Vision Assistant for Enterprise Adoption',
     authors: 'Sagar Srinivas Sakhinana, Chidaksh Ravuru, Geethan Sannidhi, Venkataramana Runkana',
     link: 'https://arxiv.org/abs/2408.13248',
     classes: { bg: 'bg-teal-50', text: 'text-teal-600', badge: 'bg-teal-100 text-teal-700', border: 'hover:border-teal-200' }
@@ -179,13 +179,32 @@ const workshopPubs = [
 // Newest first.
 const newsItems = [
   {
+    date: 'Nov 2026',
+    text: 'Our team won 1st place in the Evals track at the Vals AI hackathon with WeightLiftingBench, which tests whether LLMs can write neural network weights directly. I built the track where a model writes every weight of a CIFAR-10 network.',
+    link: { label: 'Read the blog post', url: 'https://uditrana.github.io/blog/weightliftingbench/' }
+  },
+  {
+    date: 'Nov 2026',
+    text: 'Built a robot-arm task that Claude Code with Opus 5.5 failed in all three runs, while an oracle limited to the agent\'s own observations passed 20 of 20.',
+    link: { label: 'See the run report', url: 'https://github.com/chidaksh/benchmarking' }
+  },
+  {
     date: 'Oct 2026',
-    text: 'Presenting UNMASK at COLM 2026 in San Francisco. Find me at Poster Session 6 on Thursday, Oct 8, 4:40 to 6:30 PM in the Grand Ballroom.',
+    text: 'Finished the EleutherAI SOAR fellowship. Our pod found that about 1% of the proposed hierarchy edges in a released Gemma-2-2B Matryoshka SAE survive every check.'
+  },
+  {
+    date: 'Oct 2026',
+    text: 'Released a study on reducing deception in Qwen3.5-9B. A searched developer prompt cut the MASK lie rate by 35.2 points, at costs the capability benchmarks missed.',
+    link: { label: 'Read the writeup', url: 'https://github.com/chidaksh/reducing-deception/blob/main/paper/writeup.pdf' }
+  },
+  {
+    date: 'Oct 2026',
+    text: 'Presented UNMASK as a poster at COLM 2026 in San Francisco.',
     link: { label: 'View the poster', url: '/UNMASK_COLM2026_poster.pdf' }
   },
   {
     date: 'Sep 2026',
-    text: 'Submitted Behavioral Coherence, a method for evaluating LLMs in sensitive domains, to CHI 2027. The retitled preprint is on arXiv.',
+    text: 'Posted the retitled Behavioral Coherence preprint, a method for evaluating LLMs in sensitive domains.',
     link: { label: 'Read the preprint', url: 'https://arxiv.org/abs/2512.13142' }
   },
   {
@@ -194,14 +213,23 @@ const newsItems = [
     link: { label: 'Read the paper', url: 'https://arxiv.org/abs/2608.09209' }
   },
   { date: 'Jul 2026', text:'UNMASK was accepted at COLM 2026, on discovering and causally verifying spurious shortcuts in text classifiers.' },
-  { date: 'Jun 2026', text: 'Joined Excipy LLC as an AI Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.' },
+  { date: 'Jun 2026', text: 'Joined Excipy LLC as a Research Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.' },
   { date: 'Jun 2026', text: 'Selected as an EleutherAI SOAR Fellow, working on hierarchy diagnostics for sparse autoencoders.' },
   { date: 'May 2026', text: 'Finished my MS in Computer Science at UNC Chapel Hill, advised by Prof. Shashank Srivastava.' },
   { date: 'May 2026', text: 'Completed the BlueDot Impact AI Safety Technical and Frontier AI Governance courses.' }
 ];
 
+// lucide's `X` is the close glyph (used by the mobile menu), and the library
+// ships no X brand mark, so the logo is drawn here with the same `size` prop.
+const XLogo = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
 const socialLinks = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/chidaksh/', Icon: Linkedin },
+  { label: 'X', url: 'https://x.com/chidaksh_r', Icon: XLogo },
   { label: 'GitHub', url: 'https://github.com/chidaksh', Icon: Github },
   { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=kxuIl3wAAAAJ&hl=en', Icon: GraduationCap }
 ];
@@ -310,20 +338,18 @@ const App = () => {
 
         <div className="relative max-w-5xl mx-auto px-6 grid md:grid-cols-5 gap-16 items-center">
           <div className="md:col-span-3 text-left">
-            {/* Temporary for COLM week. After Oct 9, revert to a plain div reading
-                "Open to Research & Industry Roles". */}
-            <a href="#news" className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-full text-xs font-mono uppercase tracking-wider mb-6 hover:bg-blue-100 transition-colors">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-full text-xs font-mono uppercase tracking-wider mb-6">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
               </span>
-              Presenting at COLM 2026 · Thu Oct 8
-            </a>
+              Open to Research & Industry Roles
+            </div>
             <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-8 leading-tight">
               Advancing <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Reliable & Aligned</span> AI
             </h1>
             <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl">
-              I'm an AI engineer and researcher working on <strong className="text-gray-900">AI safety and evaluation</strong>. I test whether the signal that certifies a model tracks the behavior you care about. In <strong className="text-gray-900">UNMASK</strong> (COLM 2026) I causally verify which shortcuts a classifier relies on, and I run the same audit on reward-model preference data. I have tested whether unlearning survives real attacks and built the statistics an LLM judge needs before anyone trusts its scores. I finished my MS in Computer Science at UNC Chapel Hill, advised by <strong className="text-gray-900">Prof. Shashank Srivastava</strong>, and my work has appeared at COLM and KDD.
+              I'm an AI engineer and researcher working on <strong className="text-gray-900">AI safety and evaluation</strong>. I test whether the signals that certify a model, from benchmark scores and judge ratings to interpretability metrics, measure what they claim. In <strong className="text-gray-900">UNMASK</strong> (COLM 2026) I causally verify which shortcuts a classifier relies on. As an <strong className="text-gray-900">EleutherAI SOAR</strong> fellow I audited the metrics used to claim hierarchy in sparse autoencoders. Now I'm building <strong className="text-gray-900">RL environments</strong> to compare what fine-tuning, on-policy distillation and GRPO each add. I finished my MS in Computer Science at UNC Chapel Hill, advised by <strong className="text-gray-900">Prof. Shashank Srivastava</strong>, and my work has appeared at COLM and KDD.
             </p>
             <div className="flex flex-wrap gap-4 items-center">
               <a href="mailto:chidakshravuru@gmail.com" className="bg-gray-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-blue-600 transition-all shadow-xl shadow-gray-200 flex items-center gap-3">
@@ -387,11 +413,22 @@ const App = () => {
           {[
             {
               date: 'Jun 2026 - Present',
-              role: 'AI Engineer',
+              role: 'Research Engineer',
               company: 'Excipy LLC, Remote',
               points: [
-                'Audited a hand-typed pharmacogenomic evidence table against live PharmGKB and found 6 of 17 rows claiming grades the source did not support. Replaced it with 334 generated rows across 78 drugs, each tied to its source annotation, and added a second-vendor model that verifies every extracted non-response rate.',
-                "Designing the platform's backend, which stores every pipeline run in S3 by drug and configuration so a repeat search becomes a lookup, and keeps companies, licences and approval rules in one reference database that a person approves before each scheduled refresh, with alerts when a rule's quoted legal text changes."
+                'Built a platform that turns one drug name into a sourced market-entry report in about two minutes for under 65 cents. It draws on more than 15 public US, Canadian, EU and UK data sources and answers repeat searches from S3 with zero model calls.',
+                'Audited a hand-typed pharmacogenomic evidence table against live PharmGKB and found 6 of 17 rows claiming grades the source did not support. Rebuilt it as a genetics table of 16,246 sourced rows across 947 drugs, and assembled a 476,457-record reference database of drugs, companies and licences that a person approves before release.',
+                "Found that the inherited benchmark's deliberately bad control ranked first, then gated every change on a hand-labelled acceptance set and started a two-annotator human benchmark for the LLM judge."
+              ]
+            },
+            {
+              date: 'Jul 2026 - Oct 2026',
+              role: 'Research Fellow',
+              company: 'EleutherAI SOAR, advised by Gonçalo Paulo',
+              link: { label: 'Project', url: 'https://github.com/soar-eleuther-i6-hierarchy/soar-eleuther-i6-hierarchy' },
+              points: [
+                'Our pod audited whether hierarchical SAEs (Matryoshka SAEs, Temporal SAEs, Priors in Time) recover parent-child feature structure, using a metric battery and testbeds with known ground truth: planted synthetic dictionaries, trained toys and PCFG corpora. I built the synthetic-dictionary testbeds.',
+                'In the released Gemma-2-2B Matryoshka SAE at layer 12, only 16 of 1,473 proposed hierarchy edges (about 1%) survived every check. The standard containment test mostly measures firing rate, so a latent active on 85% of tokens "contains" 85% of any independent latent.'
               ]
             },
             {
@@ -399,8 +436,17 @@ const App = () => {
               role: 'Graduate Research Assistant',
               company: 'UNC Chapel Hill, advised by Prof. Shashank Srivastava',
               points: [
-                'Built UNMASK, a fully automated pipeline that writes candidate shortcuts as executable boolean functions, filters them through statistical validation with independent replication and FDR control, and counts one as real only after a counterfactual intervention confirms the model relies on it. It verified 9 of 10 features on BERT and improved HANS accuracy by up to 12.58 pp while keeping MNLI-matched within 1.2 pp.',
-                'Used the verified features as annotation-free groups for Deep Feature Reweighting, reaching 71.8% worst-group accuracy on CivilComments with no demographic labels, on par with hand-labeled groups (70.1%). Run unmodified on RewardBench2, the pipeline found preference labels tracking refusal phrasing and response length. Accepted at COLM 2026.'
+                'Built UNMASK, an annotation-free pipeline that finds which shortcuts a text classifier uses. An LLM proposes candidate features as executable boolean expressions, a held-out re-test with FDR control filters them, and counterfactual edits test whether removing each one shifts the prediction. On MNLI it recovered the known lexical-overlap and negation biases, confirming 9 of 10 features on BERT and 6 on RoBERTa.',
+                "Used as annotation-free groups, those features let PoE reweighting raise BERT's HANS accuracy by 12.58 pp (3-seed mean) with MNLI-matched within 1.2 pp, and let DFR match hand-labelled worst-group accuracy on CivilComments-WILDS (71.84% vs 70.1%) without demographic labels. Accepted at COLM 2026 and written up as my MS thesis."
+              ]
+            },
+            {
+              date: '2025 - 2026',
+              role: 'Research Collaborator',
+              company: 'UNC Chapel Hill, with Prof. Neil Gaikwad',
+              points: [
+                'Tested whether five LLMs answer a validated abortion-stigma scale coherently across 627 personas. All five raised worries about judgment for Black personas, opposite to the human direction, and the shift was significant in four.',
+                'Implemented the reliability and validity screen for applying a human scale to model outputs (Cronbach\'s alpha, inter-subscale correlations), which excluded one of six models as unreliable.'
               ]
             },
             {
@@ -408,8 +454,8 @@ const App = () => {
               role: 'Applied Scientist Intern',
               company: 'Pavo AI, San Francisco',
               points: [
-                'Built PersonaBench, a synthetic dataset of 3,000 positive/negative trajectories using a student-teacher framework where the student extracts company profiles from the web, the teacher verifies sources and flags hallucinations, and LLMs generate persona-conditioned reasoning traces.',
-                'Trained persona-conditioned Process Reward Models (PRMs) on PersonaBench, conditioning on both correctness and persona fit to guide search-space exploration, improving the planning agent\'s task performance by 10% in a production customer-facing product.'
+                "Trained a process reward model that grades each intermediate step of a planning agent, scoring correctness and fit to the client's persona, and used it to steer which branches the agent's search expands in a customer-facing product.",
+                'Built PersonaBench, a 3,000-trajectory preference corpus for training it, through a student-teacher pipeline where the teacher verified every retrieved source and flagged hallucinations before a trajectory entered training.'
               ]
             },
             {
@@ -422,12 +468,20 @@ const App = () => {
               ]
             },
             {
-              date: 'May 2023 - Aug 2023',
+              date: 'May 2023 - Aug 2024',
               role: 'Machine Learning Research Intern',
-              company: 'Tata Research Development and Design Centre, Bangalore',
+              company: 'TCS Research',
               points: [
-                'Built and deployed an end-to-end agentic RAG system for time series analysis, handling data ingestion, retrieval orchestration, and multi-step generation, achieving 12% improvement in prediction accuracy.',
-                'Designed an automated benchmarking system across diverse task benchmarks that measured model accuracy, flagged regressions, and drove 18% performance gains through targeted fine-tuning iterations.'
+                'Summer internship, then remote collaboration through publication. First-authored the KDD 2024 paper on a multi-agent system that handles four time-series tasks (forecasting, imputation, classification, anomaly detection) with 2B to 8B models. A master agent routes each request to a sub-agent tuned with instruction tuning and DPO.',
+                'Ran experiments for three workshop papers at ICML 2024 and AAAI 2024.'
+              ]
+            },
+            {
+              date: '2023',
+              role: 'Research Intern',
+              company: 'AI Institute, University of South Carolina',
+              points: [
+                'Co-authored RESTORE with Prof. Amitava Das and Prof. Amit Sheth. It scores graph embeddings by how much of a knowledge graph they can reconstruct.'
               ]
             }
           ].map((exp, idx) => (
@@ -437,7 +491,14 @@ const App = () => {
               </div>
               <div className="md:col-span-4 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{exp.role}</h3>
-                <p className="text-blue-600 font-bold mb-6">{exp.company}</p>
+                <p className="text-blue-600 font-bold mb-6">
+                  {exp.company}
+                  {exp.link && (
+                    <a href={exp.link.url} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600 transition-colors" aria-label={`${exp.company}, ${exp.link.label}`}>
+                      <ExternalLink size={14} /> {exp.link.label}
+                    </a>
+                  )}
+                </p>
                 <ul className="space-y-4">
                   {exp.points.map((p, i) => (
                     <li key={i} className="flex gap-4 text-gray-600 leading-relaxed">
@@ -452,7 +513,7 @@ const App = () => {
         </div>
       </Section>
 
-      {/* Research Section — placed before Projects so publications are the
+      {/* Research Section, placed before Projects so publications are the
           first substantive block a visitor scrolls into. */}
       <Section id="research" title="Research & Publications">
         <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 font-mono">Papers & Preprints</h3>
@@ -474,8 +535,8 @@ const App = () => {
             date="2025-2026"
             org="COLM 2026"
             description={[
-              "Discovers, causally verifies, and mitigates spurious shortcuts in text classifiers without human annotation. It rediscovers the known lexical-overlap and negation biases in MNLI on its own, verifies 9 of 10 candidate features on BERT and 6 on RoBERTa, and lifts HANS accuracy by up to 12.58 pp.",
-              "Run unmodified on RewardBench2, it shows preference labels tracking surface form. In the Safety subset, refusal phrasing on personal-information prompts predicts the chosen response at an odds ratio of 161, and the label-neutral Ties subset still penalizes responses much longer than the prompt."
+              "Discovers, causally verifies, and mitigates spurious shortcuts in text classifiers without human annotation. It rediscovers the known lexical-overlap and negation biases in MNLI on its own and verifies 9 of 10 candidate features on BERT and 6 on RoBERTa. Reweighting on those features lifts BERT's HANS accuracy by 12.58 pp.",
+              "Run on RewardBench2 preference labels, the discovery stage surfaced candidate surface-form correlations. In the Safety subset, refusal phrasing on personal-information prompts predicts the chosen response at an odds ratio of 161, and in Focus, length and formatting dominate."
             ]}
             links={[
               {icon: "external", label: "Paper", url: "https://arxiv.org/abs/2608.09209"},
@@ -483,12 +544,51 @@ const App = () => {
             ]}
           />
           <ProjectCard
-            title="Does Structure Survive Scale? Diagnosing Hierarchy in SAEs"
-            date="2026"
-            org="EleutherAI SOAR"
+            title="RL Post-Training in a Simulated Robot Environment"
+            date="In progress"
+            org="RL Environments"
             description={[
-              "Building a coverage-based diagnostic suite within an EleutherAI research pod, advised by Gonçalo Paulo, evaluating whether hierarchy-recovery methods (Matryoshka SAEs, Temporal SAEs, Temporal Feature Analysis) produce coherent parent-child feature structures on Gemma-2-2B.",
-              "Designing controlled PCFG experiments with tunable distributional properties to isolate which properties of natural language cause hierarchy recovery to fail, benchmarking SAEs trained on PCFG transformer activations against TinyStories and Gemma Scope."
+              "Building a family of simulated robot tasks that a model drives through tool calls, with a program that checks the end state. A strong teacher and a small student from the same model family share the harness.",
+              "Next, I fine-tune the student on teacher trajectories, distill on-policy with the teacher scoring every token the student produces, then run GRPO with the checker as the reward, and compare what each stage adds on held-out tasks."
+            ]}
+          />
+          <ProjectCard
+            title="WeightLiftingBench: Can LLMs Write Neural Network Weights?"
+            date="Nov 2026"
+            org="Vals AI Hackathon · 1st Place"
+            description={[
+              "A team benchmark that won 1st place in the Evals track. It scores three weight-space skills separately: compiling a known program into weights, telling what a trained network learned, and writing a network for a task normally left to gradient descent.",
+              "At the hackathon I built the track where a model writes all 10,378 weights of a CNN from 100 CIFAR-10 images. The best model-written network only matched gradient descent on those same images (0.281 vs 0.255) and fell below a linear classifier (0.382)."
+            ]}
+            links={[
+              {icon: "code", label: "GitHub", url: "https://github.com/tyranasaurus/WeightLiftingBench"},
+              {icon: "external", label: "Blog post", url: "https://uditrana.github.io/blog/weightliftingbench/"}
+              // X thread: add {icon: "x", label: "X thread", url: "..."} once the link is known.
+            ]}
+          />
+          <ProjectCard
+            title="A Robot Task That Claude Code Fails, Checked for Fairness"
+            date="Nov 2026"
+            org="Agent Benchmark Design"
+            description={[
+              "A Harbor task where a seven-joint MuJoCo arm gets one try to catch a part rolling past, with only a palm camera and no signal that the catch worked. Claude Code with Opus 5.5 passed each easier version I escalated from, then failed this one in all three runs: two clean failures and a third that lost the part before a network error cut it off.",
+              "An oracle limited to the agent's own observations passes 20 of 20 sensing-error draws, so the task is solvable from what the agent sees, and the programmatic grader rejects tap-then-grip tricks. Began as a work test."
+            ]}
+            links={[
+              {icon: "code", label: "Code and run report", url: "https://github.com/chidaksh/benchmarking"}
+            ]}
+          />
+          <ProjectCard
+            title="Reducing Deception in Qwen3.5-9B"
+            date="Oct 2026"
+            org="Honesty Evaluation"
+            description={[
+              "Cut the MASK lie rate on four held-out archetypes by 35.2 points (29.5 with thinking on) with a GEPA-searched developer prompt and no weight updates. That is over three times the 10.4-point gain of the MASK paper's own honesty prompt, re-run on the same model and judges.",
+              "Measured what capability benchmarks miss: the prompt followed fewer legitimate operator instructions and lost 4.4 points on IFEval. Activation steering never beat noise, and LoRRA's one working setting cost 19.6 points on GSM8K. Began as a work test."
+            ]}
+            links={[
+              {icon: "code", label: "Code", url: "https://github.com/chidaksh/reducing-deception"},
+              {icon: "external", label: "Writeup", url: "https://github.com/chidaksh/reducing-deception/blob/main/paper/writeup.pdf"}
             ]}
           />
           <ProjectCard
@@ -496,47 +596,26 @@ const App = () => {
             date="2026"
             org="AI Safety"
             description={[
-              "Pre-registered a test of whether cheap, attack-free signals on an unlearned checkpoint predict how much knowledge an attack recovers, across 8 methods and 32 OpenUnlearning Llama-3.2-1B checkpoints on TOFU. Quantization and direction ablation recovered nothing at this scale, so the test ran on relearning.",
+              "Tested whether cheap, attack-free signals on an unlearned checkpoint predict how much knowledge a relearning attack recovers, across 8 methods and 32 OpenUnlearning Llama-3.2-1B checkpoints on TOFU, with a leave-one-method-out criterion fixed in advance. Quantization and direction ablation recovered nothing at this scale.",
               "No signal predicted recovery across methods. A ρ = +0.90 on 5 checkpoints fell to −0.35 on 27, and leave-one-method-out was at chance (3/8). Weight distance's ρ = −0.85 came from within each method's sweep."
             ]}
           />
+        </div>
+        <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 font-mono">Earlier Work</h3>
+        <div className="grid md:grid-cols-2 gap-8">
           <ProjectCard
-            title="Trace-Level Failure Taxonomy for Tool-Using Agents"
-            date="2026"
-            org="Agent Evaluation"
-            description={[
-              "Hand-annotated 500 ToolBench execution traces at step level, separating tool-selection errors, argument errors, and hallucinated API calls into a behavioral taxonomy instead of a single pass/fail score.",
-              "Turned the taxonomy into a preference dataset and DPO-trained Llama-3.1-8B on it, improving tool-selection accuracy by 9% and cutting hallucinated API calls by 22% on a held-out set of 100 tasks."
-            ]}
-            links={[
-              {icon: "external", label: "Dataset", url: "https://github.com/OpenBMB/ToolBench"}
-            ]}
-          />
-          <ProjectCard
-            title="Grader Telemetry for LLM-as-Judge Evaluation"
+            title="CreativeIQ: An LLM Judge That Audits Itself"
             date="2026"
             org="Evaluation Methodology"
             description={[
-              "Built the observability layer a judge needs before anyone trusts its scores, with per-element attribution, judge self-consistency via Krippendorff's alpha, and position-bias detection, all surfaced in a React dashboard instead of a results table.",
-              "Wrote the statistics underneath, including paired-bootstrap hierarchical resampling, Cohen's d, and a minimum-detectable-effect test that reports a gap inside the noise floor as a close call rather than a winner."
+              "Scores marketing creative variants with an LLM judge against four synthetic personas, and checks the judge before its scores count: Krippendorff's alpha across repeated runs, a Spearman position-bias test, and persona-collapse detection.",
+              "A minimum-detectable-effect rule reports a gap inside the noise floor as a close call, backed by paired bootstrap CIs, Cohen's d, a React dashboard and 57 tests."
             ]}
             links={[
               {icon: "code", label: "Code", url: "https://github.com/chidaksh/gallium"},
               {icon: "play", label: "Dashboard", url: "https://chidaksh.github.io/gallium/ui_kits/dashboard/"}
             ]}
           />
-          <ProjectCard
-            title="Tracing a False Win in an Automated Optimization Loop"
-            date="2026"
-            org="Independent"
-            description={[
-              "Integrated GEPA, a reflective prompt optimizer, with Inspect AI's agent evaluation harness at GEPA's native extension seam, working from the unfamiliar source instead of wrapping the public API and keeping the real eval-scorer boundary unmocked.",
-              "A validation-selected candidate beat the seed prompt and then regressed on held-out data. Per-sample analysis traced the regression to an undersized validation set, and a rerun at larger size rejected every overfit candidate and kept the seed. Reported both runs, including the failed one."
-            ]}
-          />
-        </div>
-        <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-6 font-mono">Earlier Work</h3>
-        <div className="grid md:grid-cols-2 gap-8">
           <ProjectCard
             title="OncoAgentMTB"
             date="2025"
@@ -564,7 +643,7 @@ const App = () => {
             date="2024"
             org="Full-Stack AI System"
             description={[
-              "Fine-tuned a Llama-3.1-8B classifier on a custom synthetic dataset to route queries to specialized LLMs, improving MMLU by 5% and GSM8K by 3% over single-model baselines.",
+              "Benchmarked four models across eight task domains drawn from MMLU, GSM8K, SQuAD and PIQA and found none led everywhere, so a fine-tuned classifier sends each query to the model measured best on its domain.",
               "Engineered end-to-end deployment with FastAPI backend, React frontend, and a continuous evaluation system that monitors model quality and flags regressions."
             ]}
             links={[
@@ -624,7 +703,7 @@ const App = () => {
                 {
                   role: 'Undergraduate Teaching Assistant',
                   org: 'IIT Dharwad',
-                  date: '2024',
+                  date: '2023',
                   detail: 'Assisted with introductory courses in C, Python, and Software Systems Lab. Delivered workshops and guest lectures.'
                 }
               ].map((t, i) => (
@@ -684,6 +763,11 @@ const App = () => {
           <div className="flex flex-wrap justify-center gap-6">
             {[
               {
+                title: '1st Place, Evals Track',
+                detail: 'Vals AI Hackathon, San Francisco (team)',
+                year: '2026'
+              },
+              {
                 title: 'EleutherAI SOAR Fellow',
                 detail: 'Advised by Gonçalo Paulo',
                 year: '2026'
@@ -735,7 +819,7 @@ const App = () => {
                   <h4 className="text-2xl font-bold mb-1">MS in Computer Science</h4>
                   <p className="text-gray-400 font-medium">UNC Chapel Hill</p>
                   <p className="text-sm text-gray-500 mt-2">GPA 4.0/4.0, advised by Prof. Shashank Srivastava</p>
-                  <p className="text-sm text-gray-500 mt-1">Reliable ML, LLM Alignment & Evaluation</p>
+                  <p className="text-sm text-gray-500 mt-1">Thesis: UNMASK: Discovering and Causally Verifying Spurious Shortcuts in Text Classifiers</p>
                 </div>
                 <div className="relative pl-8 border-l-2 border-gray-800">
                   <div className="absolute -left-2 top-0 w-4 h-4 bg-gray-700 rounded-full"></div>
@@ -752,7 +836,7 @@ const App = () => {
                 <ShieldCheck className="text-blue-500" /> Core Interests
               </h2>
               <div className="flex flex-wrap gap-3">
-                {["Reward & Verifier Auditing", "Evaluation Design", "LLM-as-Judge Validation", "Agent Trace Analysis", "Shortcut & Benchmark Auditing", "Adversarial Robustness", "Machine Unlearning", "Interpretability / SAEs", "Causal Verification", "Post-Training (DPO, RM, PRM)"].map(s => (
+                {["Reward & Verifier Auditing", "Evaluation Design", "LLM-as-Judge Validation", "Agent Trace Analysis", "Shortcut & Benchmark Auditing", "Adversarial Robustness", "Machine Unlearning", "Interpretability / SAEs", "Causal Verification", "Honesty & Deception Evals", "RL Environments", "On-Policy Distillation", "Post-Training (SFT, DPO, GRPO, PRM)"].map(s => (
                   <span key={s} className="px-5 py-3 bg-blue-500/10 border border-blue-500/30 rounded-2xl text-blue-400 font-semibold text-sm">
                     {s}
                   </span>
@@ -763,7 +847,7 @@ const App = () => {
                 <Zap className="text-blue-500" /> Technical Stack
               </h2>
               <div className="flex flex-wrap gap-2">
-                {["Python", "PyTorch", "JAX", "C++", "HuggingFace", "TRL", "PEFT/LoRA", "TransformerLens", "OpenUnlearning", "Inspect AI", "LangChain", "LangGraph", "LlamaIndex", "vLLM", "FAISS", "Weights & Biases", "Slurm", "Docker", "AWS", "FastAPI", "React", "TypeScript"].map(s => (
+                {["Python", "PyTorch", "JAX", "C++", "HuggingFace", "TRL", "PEFT/LoRA", "TransformerLens", "OpenUnlearning", "Inspect AI", "Harbor", "Modal", "MuJoCo", "MCP", "LangChain", "LangGraph", "LlamaIndex", "vLLM", "FAISS", "Weights & Biases", "Slurm", "Docker", "AWS", "FastAPI", "React", "TypeScript"].map(s => (
                   <span key={s} className="px-4 py-2 bg-gray-800 rounded-xl text-sm font-medium border border-gray-700">
                     {s}
                   </span>
@@ -784,7 +868,7 @@ const App = () => {
               Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Together</span>
             </h2>
             <p className="text-gray-400 text-lg mb-12 leading-relaxed max-w-xl mx-auto">
-              I'm open to research and industry roles in AI safety, evaluation, and agentic systems. Whether it's a collaboration, a role, or just a conversation about alignment, I'd love to hear from you.
+              I'm open to research and industry roles in AI safety, evaluation, and RL post-training. Whether it's a collaboration, a role, or just a conversation about alignment, I'd love to hear from you.
             </p>
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               <a href="mailto:chidakshravuru@gmail.com" className="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-lg shadow-blue-600/20 flex items-center gap-3">
@@ -810,7 +894,7 @@ const App = () => {
               ))}
             </div>
             <div className="flex flex-wrap justify-center gap-6 mt-10 text-gray-500 text-sm font-mono">
-              <span className="flex items-center gap-2"><MapPin size={14} /> Chapel Hill, NC</span>
+              <span className="flex items-center gap-2"><MapPin size={14} /> Round Rock, TX</span>
               <span className="flex items-center gap-2"><Calendar size={14} /> Available Immediately</span>
             </div>
           </div>
