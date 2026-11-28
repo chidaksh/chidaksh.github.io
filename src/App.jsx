@@ -116,7 +116,7 @@ const Section = ({ id, title, aside, children }) => (
 );
 
 const SubHeading = ({ children, className = '' }) => (
-  <h3 className={`font-mono text-xs font-bold uppercase tracking-wider text-slate-900 ${className}`}>{children}</h3>
+  <h3 className={`text-lg font-bold tracking-tight text-slate-900 ${className}`}>{children}</h3>
 );
 
 // ---------------------------------------------------------------- data
@@ -734,7 +734,7 @@ const App = () => {
           <ul className="divide-y divide-slate-100">
             {publications.map(p => <PubRow key={p.title} pub={p} />)}
           </ul>
-          <SubHeading className="mb-1 mt-8">Workshop papers</SubHeading>
+          <SubHeading className="mb-1 mt-8">Workshop Papers</SubHeading>
           <ul className="divide-y divide-slate-100">
             {workshopPubs.map(p => <PubRow key={p.title} pub={p} />)}
           </ul>
@@ -745,7 +745,7 @@ const App = () => {
           <div className="grid gap-4 md:grid-cols-2">
             {projects.map((p, i) => <ProjectCard key={p.title} p={p} wide={i === 0} />)}
           </div>
-          <SubHeading className="mb-3 mt-10">Earlier work</SubHeading>
+          <SubHeading className="mb-3 mt-10">Earlier Work</SubHeading>
           <ul className="divide-y divide-slate-100">
             {earlierWork.map(w => (
               <li key={w.title} className="py-3">
@@ -786,13 +786,13 @@ const App = () => {
         {/* Awards, teaching, service, tools */}
         <Section id="more" title="Awards, Teaching & Service">
           <div className="grid gap-10 md:grid-cols-2">
-            <ListBlock title="Awards & fellowships" rows={awards} />
+            <ListBlock title="Awards & Fellowships" rows={awards} />
             <div className="space-y-10">
               <ListBlock title="Teaching" rows={teaching} />
               <ListBlock title="Service" rows={service} />
             </div>
           </div>
-          <SubHeading className="mb-3 mt-10">Tools I use</SubHeading>
+          <SubHeading className="mb-3 mt-10">Tools I Use</SubHeading>
           <div className="flex flex-wrap gap-1.5">
             {skills.map(s => (
               <span key={s} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-800">{s}</span>
