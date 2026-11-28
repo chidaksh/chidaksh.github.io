@@ -644,7 +644,7 @@ const App = () => {
           <div className="order-2 md:order-1">
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Chidaksh Ravuru</h1>
             <p className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-xl font-bold text-transparent sm:text-2xl">
-              Advancing reliable & aligned AI
+              Measuring what models actually do
             </p>
             <p className="mt-3 text-slate-700">
               AI Research Engineer at Excipy · M.S. CS, UNC Chapel Hill
