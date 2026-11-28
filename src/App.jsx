@@ -282,12 +282,6 @@ const earlierWork = [
     links: [{ label: 'Code', url: 'https://github.com/chidaksh/PrismLLM' }, { label: 'Report', url: 'https://github.com/chidaksh/PrismLLM/blob/master/Intelligent_Planner.pdf' }]
   },
   {
-    title: 'PredictiveAgent (NL2PQL)',
-    year: '2024',
-    line: "An agent that converts natural-language questions into PQL for Kumo's relational foundation model, with automatic graph denormalization and strategy reports.",
-    links: [{ label: 'Code', url: 'https://github.com/chidaksh/NL2PQL' }]
-  },
-  {
     title: 'Comparing LLM Agents for API Tool Use',
     year: '2024',
     line: 'Compared CoT, ReAct and DFSDT agents on tool-selection accuracy and latency, for the Inter IIT Tech Meet.',
