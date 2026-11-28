@@ -183,7 +183,6 @@ const publications = [
     authors: 'Chidaksh Ravuru, Shashank Srivastava',
     venue: 'Conference on Language Modeling (COLM), 2026',
     thumb: '/thumbs/unmask.webp',
-    badges: [{ text: 'MS thesis', tone: 'slate' }],
     links: [{ label: 'arXiv', url: URL.unmask }, { label: 'Poster', url: URL.poster }]
   },
   {
