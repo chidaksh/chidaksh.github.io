@@ -450,11 +450,11 @@ const PubRow = ({ pub }) => (
 const ProjectCard = ({ p, wide = false }) => (
   <article className={`flex flex-col rounded-xl border p-5 transition-colors hover:border-blue-200 ${wide ? 'border-emerald-200 bg-emerald-50/40 md:col-span-2' : 'border-slate-200 bg-white'}`}>
     <div className="mb-1.5 flex flex-wrap items-center gap-2">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{p.meta}</span>
+      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600">{p.meta}</span>
       {p.badge && <Badge tone={p.badge.tone}>{p.badge.text}</Badge>}
     </div>
     <h3 className="font-semibold leading-snug text-slate-900">{p.title}</h3>
-    <p className="mt-2 flex-grow text-sm leading-relaxed text-slate-600">{p.body}</p>
+    <p className="mt-2 flex-grow text-[15px] leading-relaxed text-slate-800">{p.body}</p>
     {p.links && (
       <div className="mt-3 flex flex-wrap gap-1.5">
         {p.links.map(l => <Pill key={l.label} href={l.url} context={p.title}>{l.label}</Pill>)}
@@ -474,7 +474,7 @@ const ExperienceRow = ({ e }) => (
         {e.where && <span className="text-sm text-slate-500"> · {e.where}</span>}
         {e.link && <> <Pill href={e.link.url} context={e.org}>{e.link.label}</Pill></>}
       </p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">{e.summary}</p>
+      <p className="mt-1 text-[15px] leading-relaxed text-slate-800">{e.summary}</p>
       {e.details && (
         <details className="group mt-2">
           <summary aria-label={`Details: ${e.role}, ${e.org}`} className="inline-flex cursor-pointer select-none items-center gap-1 py-1 text-xs font-medium text-slate-500 hover:text-blue-700">
@@ -482,7 +482,7 @@ const ExperienceRow = ({ e }) => (
           </summary>
           <ul className="mt-2 space-y-2 border-l-2 border-slate-100 pl-4">
             {e.details.map((d, i) => (
-              <li key={i} className="text-sm leading-relaxed text-slate-600">{d}</li>
+              <li key={i} className="text-sm leading-relaxed text-slate-700">{d}</li>
             ))}
           </ul>
         </details>
@@ -728,7 +728,7 @@ const App = () => {
                 <div className="text-sm">
                   <span className="font-semibold text-slate-900">{w.title}</span>
                   <span className="ml-2 font-mono text-xs text-slate-500">{w.year}</span>
-                  <span className="block text-slate-600 sm:inline sm:before:content-['_·_']">{w.line}</span>
+                  <span className="block text-slate-800 sm:inline sm:before:content-['_·_']">{w.line}</span>
                   {w.links && (
                     <span className="mt-1.5 flex flex-wrap gap-1.5 sm:ml-2 sm:mt-0 sm:inline-flex sm:align-middle">
                       {w.links.map(l => <Pill key={l.label} href={l.url} context={w.title}>{l.label}</Pill>)}
