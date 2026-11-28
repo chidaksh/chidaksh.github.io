@@ -4,10 +4,8 @@ import {
   Linkedin,
   Github,
   GraduationCap,
-  FileText,
   Menu,
   X,
-  MapPin,
   ChevronDown,
   ChevronRight
 } from 'lucide-react';
@@ -107,62 +105,50 @@ const NEWS_VISIBLE = 6;
 const newsItems = [
   {
     date: 'Nov 2026',
-    emoji: '🏆',
-    body: <>Our team won <B>1st place</B> in the Evals track at the <A href={URL.vals}>Vals AI hackathon</A> with <A href={URL.wlb}>WeightLiftingBench</A>, which tests whether LLMs can write neural network weights directly. I built the track where a model writes every weight of a CIFAR-10 network (<A href={URL.wlbBlog}>blog</A>, <A href={URL.wlbThread}>thread</A>).</>
+    body: <>Our team won <B>1st place</B> in the Evals track at the <A href={URL.vals}>Vals AI hackathon</A> with <A href={URL.wlb}>WeightLiftingBench</A>, which tests whether LLMs can write neural network weights directly. I built the track where a model writes every weight of a CIFAR-10 network (<A href={URL.wlbBlog}>blog</A>, <A href={URL.wlbThread}>thread</A>). 🎉</>
   },
   {
     date: 'Nov 2026',
-    emoji: '🤖',
     body: <>Built a <A href={URL.robot}>robot-arm task</A> that Claude Code with Opus 5.5 failed in all three runs, while an oracle limited to the agent's own observations passed 20 of 20.</>
   },
   {
     date: 'Oct 2026',
-    emoji: '🧠',
     body: <>Finished the <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship. Our pod found that only about 1% of the proposed hierarchy edges in a released Gemma-2-2B Matryoshka SAE survive every check (<A href={URL.soar}>project</A>).</>
   },
   {
     date: 'Oct 2026',
-    emoji: '🧪',
     body: <>Released a study on <A href={URL.deceptionPdf}>reducing deception in Qwen3.5-9B</A>. A searched developer prompt cut the MASK lie rate by 35.2 points, at costs the capability benchmarks missed.</>
   },
   {
     date: 'Oct 2026',
-    emoji: '🎤',
     body: <>Presented <A href={URL.unmask}>UNMASK</A> as a poster at <B>COLM 2026</B> in San Francisco (<A href={URL.poster}>poster</A>).</>
   },
   {
     date: 'Sep 2026',
-    emoji: '📄',
     body: <>Posted the retitled <A href={URL.bc}>Behavioral Coherence</A> preprint, a method for evaluating LLMs in sensitive domains.</>
   },
   {
     date: 'Aug 2026',
-    emoji: '📝',
     body: <>The <A href={URL.unmask}>UNMASK camera-ready</A> is on arXiv.</>
   },
   {
     date: 'Jul 2026',
-    emoji: '🎉',
-    body: <>UNMASK was accepted at <B>COLM 2026</B>.</>
+    body: <>UNMASK was accepted at <B>COLM 2026</B>! 🎉</>
   },
   {
     date: 'Jun 2026',
-    emoji: '💼',
     body: <>Joined <B>Excipy</B> as an AI Research Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.</>
   },
   {
     date: 'Jun 2026',
-    emoji: '🌟',
-    body: <>Selected as an <A href={URL.eleuther}>EleutherAI</A> SOAR Fellow, working on hierarchy diagnostics for sparse autoencoders.</>
+    body: <>Selected as an <A href={URL.eleuther}>EleutherAI</A> SOAR Fellow, working on hierarchy diagnostics for sparse autoencoders. 🎉</>
   },
   {
     date: 'May 2026',
-    emoji: '🎓',
-    body: <>Finished my MS in Computer Science at UNC Chapel Hill, advised by <A href={URL.advisor}>Prof. Shashank Srivastava</A>.</>
+    body: <>Finished my MS in Computer Science at UNC Chapel Hill, advised by <A href={URL.advisor}>Prof. Shashank Srivastava</A>. 🎉</>
   },
   {
     date: 'May 2026',
-    emoji: '📚',
     body: <>Completed the BlueDot Impact AI Safety Technical and Frontier AI Governance courses.</>
   }
 ];
@@ -521,7 +507,6 @@ const ListBlock = ({ title, rows }) => (
 
 const socials = [
   { href: URL.email, label: 'Email', Icon: Mail },
-  { href: URL.cv, label: 'CV', Icon: FileText },
   { href: URL.scholar, label: 'Scholar', Icon: GraduationCap },
   { href: URL.github, label: 'GitHub', Icon: Github },
   { href: URL.x, label: 'X', Icon: XLogo },
@@ -712,13 +697,9 @@ const App = () => {
         >
           <ul id="news-list" className="divide-y divide-slate-100">
             {visibleNews.map((item, i) => (
-              <li key={i} className="grid grid-cols-[2rem_1fr] items-start gap-x-3 py-3 sm:grid-cols-[6.5rem_2rem_1fr]">
-                <span className="hidden pt-0.5 font-mono text-sm font-semibold text-slate-800 sm:block">{item.date}</span>
-                <span className="text-xl leading-7" aria-hidden="true">{item.emoji}</span>
-                <div>
-                  <span className="mb-0.5 block font-mono text-sm font-semibold text-slate-800 sm:hidden">{item.date}</span>
-                  <p className="text-[15px] leading-7 text-slate-700">{item.body}</p>
-                </div>
+              <li key={i} className="grid items-start gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[6.5rem_1fr]">
+                <span className="pt-0.5 font-mono text-sm font-semibold text-slate-800">{item.date}</span>
+                <p className="text-[15px] leading-7 text-slate-700">{item.body}</p>
               </li>
             ))}
           </ul>
@@ -798,21 +779,9 @@ const App = () => {
 
       {/* Footer */}
       <footer className="mt-10 border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto flex max-w-4xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm text-slate-600">
-            <p>Reach me at <A href={URL.email}>chidakshravuru@gmail.com</A>.</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
-              <MapPin size={12} /> Round Rock, TX · Last updated Nov 2026
-            </p>
-          </div>
-          <div className="flex gap-4 text-slate-500">
-            {socials.filter(s => s.label !== 'CV').map(s => (
-              <a key={s.label} href={s.href} {...newTab(s.href)} aria-label={s.label} title={s.label} className="-m-1.5 p-1.5 transition-colors hover:text-blue-700">
-                <s.Icon size={18} />
-              </a>
-            ))}
-          </div>
-        </div>
+        <p className="mx-auto max-w-4xl px-5 py-6 text-xs text-slate-500">
+          © 2026 Chidaksh Ravuru · Last updated Nov 2026
+        </p>
       </footer>
     </div>
   );
