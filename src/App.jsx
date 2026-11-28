@@ -214,7 +214,7 @@ const newsItems = [
     link: { label: 'Read the paper', url: 'https://arxiv.org/abs/2608.09209' }
   },
   { date: 'Jul 2026', text:'UNMASK was accepted at COLM 2026, on discovering and causally verifying spurious shortcuts in text classifiers.' },
-  { date: 'Jun 2026', text: 'Joined Excipy LLC as a Research Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.' },
+  { date: 'Jun 2026', text: 'Joined Excipy LLC as an AI Research Engineer, building an LLM pharma-analysis pipeline that grounds each number in a cited source.' },
   { date: 'Jun 2026', text: 'Selected as an EleutherAI SOAR Fellow, working on hierarchy diagnostics for sparse autoencoders.' },
   { date: 'May 2026', text: 'Finished my MS in Computer Science at UNC Chapel Hill, advised by Prof. Shashank Srivastava.' },
   { date: 'May 2026', text: 'Completed the BlueDot Impact AI Safety Technical and Frontier AI Governance courses.' }
@@ -422,7 +422,7 @@ const App = () => {
           {[
             {
               date: 'Jun 2026 - Present',
-              role: 'Research Engineer',
+              role: 'AI Research Engineer',
               company: 'Excipy LLC, Remote',
               points: [
                 'Built a platform that turns one drug name into a sourced market-entry report in about two minutes for under 65 cents. It draws on more than 15 public US, Canadian, EU and UK data sources and answers repeat searches from S3 with zero model calls.',
