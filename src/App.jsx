@@ -121,7 +121,7 @@ const newsItems = [
   },
   {
     date: 'Oct 2026',
-    body: <>Presented <A href={URL.unmask}>UNMASK</A> as a poster at <B>COLM 2026</B> in San Francisco (<A href={URL.poster}>poster</A>).</>
+    body: <>Presented <A href={URL.unmask}>UNMASK</A> as a poster at <B>COLM 2026</B> in San Francisco (<A href={URL.poster}>poster</A>). 🎉</>
   },
   {
     date: 'Sep 2026',
