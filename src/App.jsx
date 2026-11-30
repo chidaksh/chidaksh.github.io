@@ -96,7 +96,7 @@ const Badge = ({ children, tone = 'blue' }) => {
     blue: 'bg-blue-50 text-blue-700 ring-blue-100',
     amber: 'bg-amber-50 text-amber-800 ring-amber-200',
     emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
-    slate: 'bg-slate-100 text-slate-700 ring-slate-300'
+    slate: 'bg-slate-100 text-slate-900 ring-slate-300'
   };
   return (
     <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${tones[tone]}`}>
@@ -441,7 +441,7 @@ const PubRow = ({ pub }) => (
       <a href={pub.url} target="_blank" rel="noopener noreferrer" className="font-semibold leading-snug text-slate-900 hover:text-blue-700">
         {pub.title}
       </a>
-      <p className="mt-1 text-sm text-slate-700">
+      <p className="mt-1 text-sm text-slate-900">
         {pub.authors.split('Chidaksh Ravuru').map((part, i, arr) => (
           <React.Fragment key={i}>
             {part}
@@ -449,7 +449,7 @@ const PubRow = ({ pub }) => (
           </React.Fragment>
         ))}
       </p>
-      <p className="mt-1 text-sm italic text-slate-700">{pub.venue}</p>
+      <p className="mt-1 text-sm italic text-slate-900">{pub.venue}</p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {pub.badges?.map(b => <Badge key={b.text} tone={b.tone}>{b.text}</Badge>)}
         {pub.links.map(l => <Pill key={l.label} href={l.url} context={pub.title}>{l.label}</Pill>)}
@@ -461,11 +461,11 @@ const PubRow = ({ pub }) => (
 const ProjectCard = ({ p, wide = false }) => (
   <article className={`flex flex-col rounded-xl border p-5 transition-colors hover:border-blue-200 ${wide ? 'border-emerald-200 bg-emerald-50/40 md:col-span-2' : 'border-slate-200 bg-white'}`}>
     <div className="mb-1.5 flex flex-wrap items-center gap-2">
-      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">{p.meta}</span>
+      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-900">{p.meta}</span>
       {p.badge && <Badge tone={p.badge.tone}>{p.badge.text}</Badge>}
     </div>
     <h3 className="font-semibold leading-snug text-slate-900">{p.title}</h3>
-    <p className="mt-2 flex-grow text-[15px] leading-relaxed text-slate-800">{p.body}</p>
+    <p className="mt-2 flex-grow text-[15px] leading-relaxed text-slate-900">{p.body}</p>
     {p.links && (
       <div className="mt-3 flex flex-wrap gap-1.5">
         {p.links.map(l => <Pill key={l.label} href={l.url} context={p.title}>{l.label}</Pill>)}
@@ -476,16 +476,16 @@ const ProjectCard = ({ p, wide = false }) => (
 
 const ExperienceRow = ({ e }) => (
   <li className="grid gap-1 py-4 sm:grid-cols-[172px_1fr] sm:gap-6">
-    <span className="pt-0.5 font-mono text-sm font-semibold text-slate-800">{e.date}</span>
+    <span className="pt-0.5 font-mono text-sm font-semibold text-slate-900">{e.date}</span>
     <div>
       <p className="text-slate-900">
         <span className="font-semibold">{e.role}</span>
         <span className="text-slate-400"> · </span>
         {e.orgUrl ? <A href={e.orgUrl} strong>{e.org}</A> : <span className="font-semibold text-slate-900">{e.org}</span>}
-        {e.where && <span className="text-sm text-slate-700"> · {e.where}</span>}
+        {e.where && <span className="text-sm text-slate-900"> · {e.where}</span>}
         {e.link && <> <Pill href={e.link.url} context={e.org}>{e.link.label}</Pill></>}
       </p>
-      <p className="mt-1 text-[15px] leading-relaxed text-slate-800">{e.summary}</p>
+      <p className="mt-1 text-[15px] leading-relaxed text-slate-900">{e.summary}</p>
       {e.details && (
         <details className="group mt-2">
           <summary aria-label={`Details: ${e.role}, ${e.org}`} className="inline-flex cursor-pointer select-none items-center gap-1 py-1 text-xs font-semibold text-blue-700 hover:text-blue-900">
@@ -493,7 +493,7 @@ const ExperienceRow = ({ e }) => (
           </summary>
           <ul className="mt-2 space-y-2 border-l-2 border-slate-100 pl-4">
             {e.details.map((d, i) => (
-              <li key={i} className="text-sm leading-relaxed text-slate-700">{d}</li>
+              <li key={i} className="text-sm leading-relaxed text-slate-900">{d}</li>
             ))}
           </ul>
         </details>
@@ -508,8 +508,8 @@ const ListBlock = ({ title, rows }) => (
     <ul className="space-y-2.5">
       {rows.map(([k, v], i) => (
         <li key={i} className="grid grid-cols-[110px_1fr] gap-3">
-          <span className="font-mono text-sm font-semibold leading-6 text-slate-800">{k}</span>
-          <span className="text-[15px] leading-relaxed text-slate-800">{v}</span>
+          <span className="font-mono text-sm font-semibold leading-6 text-slate-900">{k}</span>
+          <span className="text-[15px] leading-relaxed text-slate-900">{v}</span>
         </li>
       ))}
     </ul>
@@ -579,7 +579,7 @@ const App = () => {
   const visibleNews = showAllNews ? newsItems : newsItems.slice(0, NEWS_VISIBLE);
 
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-white font-sans text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
       <a href="#news" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-blue-700 focus:shadow">
         Skip to content
       </a>
@@ -596,17 +596,17 @@ const App = () => {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={activeTab === item.id ? 'true' : undefined}
-                className={`rounded-md px-2.5 py-1.5 text-sm transition-colors ${activeTab === item.id ? 'font-semibold text-blue-700' : 'text-slate-700 hover:text-slate-900'}`}
+                className={`rounded-md px-2.5 py-1.5 text-sm transition-colors ${activeTab === item.id ? 'font-semibold text-blue-700' : 'text-slate-900 hover:text-slate-900'}`}
               >
                 {item.label}
               </a>
             ))}
-            <a href={URL.cv} target="_blank" rel="noopener noreferrer" className="ml-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700">
+            <a href={URL.cv} target="_blank" rel="noopener noreferrer" className="ml-2 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-900 transition-colors hover:border-blue-400 hover:text-blue-700">
               CV
             </a>
           </div>
           <button
-            className="p-2 text-slate-800 md:hidden"
+            className="p-2 text-slate-900 md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
@@ -623,7 +623,7 @@ const App = () => {
                 href={item.id === 'cv' ? URL.cv : `#${item.id}`}
                 {...(item.id === 'cv' ? newTab(URL.cv) : {})}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`rounded-md px-3 py-2 text-sm ${activeTab === item.id ? 'bg-blue-50 font-medium text-blue-700' : 'text-slate-700'}`}
+                className={`rounded-md px-3 py-2 text-sm ${activeTab === item.id ? 'bg-blue-50 font-medium text-blue-700' : 'text-slate-900'}`}
               >
                 {item.label}
               </a>
@@ -640,7 +640,7 @@ const App = () => {
             <p className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-xl font-bold text-transparent sm:text-2xl">
               Measuring what models actually do
             </p>
-            <p className="mt-3 text-slate-700">
+            <p className="mt-3 text-slate-900">
               AI Research Engineer at Excipy · M.S. CS, UNC Chapel Hill
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
@@ -649,7 +649,7 @@ const App = () => {
             </div>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {socials.map(s => (
-                <a key={s.label} href={s.href} {...newTab(s.href)} aria-label={s.label} title={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                <a key={s.label} href={s.href} {...newTab(s.href)} aria-label={s.label} title={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
                   <s.Icon size={18} />
                 </a>
               ))}
@@ -667,9 +667,9 @@ const App = () => {
           </div>
         </div>
 
-        <div className="mx-auto mt-8 max-w-4xl space-y-4 px-5 leading-relaxed text-slate-700 [&>*]:max-w-3xl">
+        <div className="mx-auto mt-8 max-w-4xl space-y-4 px-5 leading-relaxed text-slate-900 [&>*]:max-w-3xl">
           <p>
-            I work on <B>natural language processing and AI safety</B>. I study what language models learn and rely on, and whether the evaluations we use to assess them measure what they claim. I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
+            I work on <B>Natural Language Processing (NLP) and AI Safety</B>. I study what language models learn and rely on, and whether the evaluations we use to assess them measure what they claim. I recently finished an <A href={URL.eleuther}>EleutherAI</A> SOAR fellowship with Gonçalo Paulo.
           </p>
           <p>
             I did my M.S. in Computer Science at <A href={URL.unc}>UNC Chapel Hill</A> with <A href={URL.advisor}>Prof. Shashank Srivastava</A>, where my thesis, <A href={URL.unmask}>UNMASK</A>, appeared at COLM 2026.
@@ -710,8 +710,8 @@ const App = () => {
           <ul id="news-list" className="divide-y divide-slate-100">
             {visibleNews.map((item, i) => (
               <li key={i} className="grid items-start gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[6.5rem_1fr]">
-                <span className="pt-0.5 font-mono text-sm font-semibold text-slate-800">{item.date}</span>
-                <p className="text-[15px] leading-7 text-slate-700">{item.body}</p>
+                <span className="pt-0.5 font-mono text-sm font-semibold text-slate-900">{item.date}</span>
+                <p className="text-[15px] leading-7 text-slate-900">{item.body}</p>
               </li>
             ))}
           </ul>
@@ -739,8 +739,8 @@ const App = () => {
               <li key={w.title} className="py-3">
                 <div className="text-sm">
                   <span className="font-semibold text-slate-900">{w.title}</span>
-                  <span className="ml-2 font-mono text-xs font-semibold text-slate-700">{w.year}</span>
-                  <span className="block text-slate-800 sm:inline sm:before:content-['_·_']">{w.line}</span>
+                  <span className="ml-2 font-mono text-xs font-semibold text-slate-900">{w.year}</span>
+                  <span className="block text-slate-900 sm:inline sm:before:content-['_·_']">{w.line}</span>
                   {w.links && (
                     <span className="mt-1.5 flex flex-wrap gap-1.5 sm:ml-2 sm:mt-0 sm:inline-flex sm:align-middle">
                       {w.links.map(l => <Pill key={l.label} href={l.url} context={w.title}>{l.label}</Pill>)}
@@ -761,10 +761,10 @@ const App = () => {
           <ul className="divide-y divide-slate-100">
             {education.map(ed => (
               <li key={ed.degree} className="grid gap-1 py-4 sm:grid-cols-[172px_1fr] sm:gap-6">
-                <span className="pt-0.5 font-mono text-sm font-semibold text-slate-800">{ed.date}</span>
+                <span className="pt-0.5 font-mono text-sm font-semibold text-slate-900">{ed.date}</span>
                 <div>
                   <p className="text-slate-900"><span className="font-semibold">{ed.degree}</span><span className="text-slate-400"> · </span><span className="font-semibold text-slate-900">{ed.school}</span></p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-slate-800">{ed.detail}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-slate-900">{ed.detail}</p>
                 </div>
               </li>
             ))}
@@ -783,7 +783,7 @@ const App = () => {
           <SubHeading className="mb-3 mt-10">Tools I Use</SubHeading>
           <div className="flex flex-wrap gap-1.5">
             {skills.map(s => (
-              <span key={s} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-800">{s}</span>
+              <span key={s} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-900">{s}</span>
             ))}
           </div>
         </Section>
